@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Pieza Digital | Marketing para Abogados</title>
+  <style>
+    /* ---------- VARIABLES ---------- */
+    :root {
+      --primary: #0077b6;
+      --secondary: #00b4d8;
+      --bg-gradient: linear-gradient(135deg, #e3f2fd, #f8f9fa);
+      --glass-bg: rgba(255, 255, 255, 0.25);
+      --blur: 15px;
+      --text-dark: #1a1a1a;
+      --text-light: #444;
+      --white: #ffffff;
+    }
+
+    /* ---------- RESETEO ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-dark);
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    section { padding: 80px 10%; }
+    h1, h2, h3 { margin-bottom: 15px; color: var(--text-dark); }
+    p { color: var(--text-light); line-height: 1.6; margin-bottom: 1rem; }
+
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: var(--white);
+      padding: 12px 28px;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0, 119, 182, 0.3);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(0, 119, 182, 0.4);
+    }
+
+    .container { max-width: 1200px; margin: auto; }
+
+    /* ---------- NAVBAR ---------- */
+    header {
+      width: 100%;
+      position: fixed;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(var(--blur));
+      background: var(--glass-bg);
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 10%;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--primary);
+    }
+
+    nav ul {
+      display: flex;
+      gap: 25px;
+      list-style: none;
+    }
+
+    nav ul li a {
+      color: var(--text-dark);
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: var(--primary);
+    }
+
+    /* ---------- MENU RESPONSIVE ---------- */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 5px;
+    }
+
+    .menu-toggle div {
+      width: 25px;
+      height: 3px;
+      background: var(--primary);
+      border-radius: 5px;
+      transition: all 0.3s;
+    }
+
+    @media (max-width: 900px) {
+      nav ul {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 70px);
+        backdrop-filter: blur(var(--blur));
+        background: rgba(255,255,255,0.8);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        transition: 0.4s;
+      }
+
+      nav ul.active { left: 0; }
+      .menu-toggle { display: flex; }
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      min-height: 90vh;
+      gap: 40px;
+      padding-top: 120px;
+    }
+
+    .hero-text { flex: 1 1 400px; }
+
+    .hero-text h1 {
+      font-size: 2.8rem;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-img img {
+      max-width: 420px;
+      width: 100%;
+      filter: drop-shadow(0 8px 16px rgba(0,0,0,0.15));
+    }
+
+    @media (max-width: 768px) {
+      .hero { text-align: center; flex-direction: column-reverse; }
+      .hero-text h1 { font-size: 2rem; }
+    }
+
+    /* ---------- SERVICIOS ---------- */
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+    }
+
+    .service-card {
+      background: var(--glass-bg);
+      border-radius: 20px;
+      padding: 30px;
+      backdrop-filter: blur(var(--blur));
+      box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      transition: all 0.4s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 30px rgba(0, 119, 182, 0.2);
+    }
+
+    /* ---------- EMBUDO (Glass Vertical) ---------- */
+    .funnel-section {
+      text-align: center;
+    }
+
+    .funnel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 25px;
+      margin-top: 40px;
+    }
+
+    .funnel-step {
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 20px;
+      padding: 25px;
+      width: 90%;
+      max-width: 600px;
+      color: var(--text-dark);
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+
+    .funnel-step:hover {
+      transform: scale(1.03);
+      box-shadow: 0 10px 30px rgba(0, 119, 182, 0.25);
+    }
+
+    .funnel-step::after {
+      content: "↓";
+      font-size: 1.5rem;
+      color: var(--primary);
+      display: block;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .funnel-step:last-child::after { display: none; }
+
+    /* ---------- CASOS DE ÉXITO ---------- */
+    .cases {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 25px;
+    }
+
+    .case {
+      flex: 1;
+      min-width: 280px;
+      background: var(--glass-bg);
+      border-radius: 15px;
+      padding: 25px;
+      backdrop-filter: blur(var(--blur));
+      border: 1px solid rgba(255,255,255,0.25);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    /* ---------- CONTACTO ---------- */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      max-width: 500px;
+      margin: auto;
+      background: var(--glass-bg);
+      backdrop-filter: blur(var(--blur));
+      border-radius: 15px;
+      padding: 30px;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-family: inherit;
+      background: rgba(255,255,255,0.6);
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      background: linear-gradient(135deg, var(--primary-dark), var(--secondary));
+      color: var(--white);
+      text-align: center;
+      padding: 40px 10%;
+      border-top: 2px solid rgba(255,255,255,0.3);
+    }
+
+    footer p { color: rgba(255,255,255,0.8); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <div class="logo">La Pieza Digital</div>
+    <div class="menu-toggle" id="menu-toggle"><div></div><div></div><div></div></div>
+    <nav>
+      <ul id="menu">
+        <li><a href="#hero">Inicio</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#funnel">Cómo Trabajamos</a></li>
+        <li><a href="#casos">Casos de Éxito</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero container" id="hero">
+  <div class="hero-text">
+    <h1>Tu estudio legal, más visible, más rentable, más profesional</h1>
+    <p>Asesor digital especializado en abogados. Te ayudo a posicionarte, atraer más clientes y convertir tus redes en una herramienta de crecimiento.</p>
+    <a href="#contacto" class="btn">Solicitá tu asesoría gratuita</a>
+  </div>
+  <div class="hero-img">
+    <img src="logo final.png" alt="Engranajes La Pieza Digital">
+  </div>
+</section>
+
+<section id="servicios">
+  <div class="container">
+    <h2>Soluciones digitales para abogados</h2>
+    <div class="services">
+      <div class="service-card"><h3>Publicidad en Redes Sociales</h3><p>Campañas estratégicas en Meta Ads para captar consultas reales y clientes interesados en tus servicios.</p><a href="#" class="btn">Más información</a></div>
+      <div class="service-card"><h3>Community Management</h3><p>Contenido estratégico que conecta con los problemas reales de tus clientes y te posiciona como su solución.</p><a href="#" class="btn">Más información</a></div>
+      <div class="service-card"><h3>Página Web Profesional</h3><p>Tu estudio jurídico visible las 24 hs con un sitio web diseñado para convertir.</p><a href="#" class="btn">Más información</a></div>
+      <div class="service-card"><h3>Asistente Virtual Inteligente</h3><p>Un chatbot que responde por vos, agenda consultas y no descansa. Atención 24/7.</p><a href="#" class="btn">Más información</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="funnel">
+  <div class="container funnel-section">
+    <h2>COMO TRABAJAMOS</h2>
+    <p>Convertimos la visibilidad digital en clientes reales a través de un proceso claro, medible y estratégico.</p>
+    <div class="funnel">
+      <div class="funnel-step"><h3>1. Atracción de Audiencia</h3><p>Diseñamos campañas publicitarias en Meta Ads para llegar a personas realmente interesadas en servicios legales.</p></div>
+      <div class="funnel-step"><h3>2. Interacción y Educación</h3><p>Publicaciones que construyen autoridad y muestran empatía ante los problemas reales de los clientes.</p></div>
+      <div class="funnel-step"><h3>3. Captación de Consultas</h3><p>Landing pages y chatbots que convierten la atención en consultas efectivas y medibles.</p></div>
+      <div class="funnel-step"><h3>4. Conversión</h3><p>Acompañamos al cliente hasta la reunión, generando confianza y cierre de ventas más predecibles.</p></div>
+      <div class="funnel-step"><h3>5. Fidelización</h3><p>Implementamos automatizaciones para mantener el vínculo y generar recomendaciones.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="casos">
+  <div class="container">
+    <h2>Casos de Éxito</h2>
+    <div class="cases">
+      <div class="case"><strong>+60% más consultas</strong><p>Ramírez & Asociados duplicó su flujo de clientes en 30 días con campañas Meta optimizadas.</p></div>
+      <div class="case"><strong>+45% más visibilidad</strong><p>La Dra. Fernández logró posicionarse en las primeras búsquedas gracias a su nueva web profesional.</p></div>
+      <div class="case"><strong>Atención 24/7</strong><p>Chatbot automatizado que responde dudas y coordina reuniones incluso fuera del horario laboral.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="container">
+    <h2>Contactanos</h2>
+    <p>¿Listo para hacer crecer tu estudio jurídico con estrategia?</p>
+    <form><input type="text" placeholder="Nombre" required /><input type="email" placeholder="Email" required /><input type="text" placeholder="Estudio Jurídico" required /><textarea rows="4" placeholder="Mensaje" required></textarea><button type="submit" class="btn">Enviar mensaje</button></form>
+    <p>O escribinos directo por WhatsApp</p>
+    <a href="https://wa.me/5491123873690" class="btn">Hablar por WhatsApp</a>
+  </div>
+</section>
+
+<footer>
+  <h3>La Pieza Digital</h3>
+  <p>Asesoría comercial y marketing estratégico para abogados.</p>
+  <p>© 2025 La Pieza Digital | Todos los derechos reservados.</p>
+</footer>
+
+<script src="https://unpkg.com/scrollreveal"></script>
+<script>
+  ScrollReveal().reveal("h2, .service-card, .funnel-step, .case, form", {
+    duration: 1000,
+    origin: "bottom",
+    distance: "30px",
+    easing: "ease-in-out",
+    interval: 100
+  });
+
+  document.querySelectorAll(".faq-item h4").forEach(q => {
+    q.addEventListener("click", () => {
+      const p = q.nextElementSibling;
+      p.style.display = p.style.display === "block" ? "none" : "block";
+    });
+  });
+
+  const menuToggle = document.getElementById("menu-toggle");
+  const menu = document.getElementById("menu");
+  menuToggle.addEventListener("click", () => {
+    menu.classList.toggle("active");
+  });
+</script>
+
+</body>
+</html>
