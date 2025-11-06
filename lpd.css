@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>La Pieza Digital — Asesor comercial para abogados</title>
+  <meta name="description" content="La Pieza Digital: Asesor comercial especializado en marketing para estudios jurídicos. Estrategias en Meta Ads, Community Management, Web y chatbots." />
+  <meta name="keywords" content="marketing para abogados, amparo de salud, Meta Ads, community manager, web para abogados, chatbot legal" />
+  <meta name="robots" content="index, follow" />
+  <!-- Open Graph -->
+  <meta property="og:title" content="La Pieza Digital — Asesor Comercial para Abogados" />
+  <meta property="og:description" content="Estrategias digitales para estudios jurídicos: más visibilidad, más clientes, más profesionalismo." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://tudominio.com/preview-og.png" />
+  <meta property="og:url" content="https://tudominio.com" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- JSON-LD Organization (SEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "La Pieza Digital",
+    "url": "https://tudominio.com",
+    "logo": "https://tudominio.com/logo.png",
+    "sameAs": [],
+    "contactPoint": [{
+      "@type": "ContactPoint",
+      "telephone": "+549XXXXXXXXXX",
+      "contactType": "sales",
+      "areaServed": "AR",
+      "availableLanguage": "es"
+    }]
+  }
+  </script>
+
+  <style>
+  /* ------------- ROOT ------------- */
+  :root{
+    --bg-1: #f4fbff;
+    --bg-2: #eef6ff;
+    --accent-1: #0077b6; /* primary */
+    --accent-2: #00b4d8; /* secondary */
+    --glass: rgba(255,255,255,0.14);
+    --glass-strong: rgba(255,255,255,0.22);
+    --text: #0f1720;
+    --muted: #566270;
+    --radius: 14px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+    background: radial-gradient(1200px 600px at 10% 10%, rgba(0,180,216,0.06), transparent 10%),
+                radial-gradient(1000px 500px at 90% 90%, rgba(0,119,182,0.04), transparent 15%),
+                linear-gradient(180deg,var(--bg-1),var(--bg-2));
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    line-height:1.5;
+  }
+
+  /* Skip link */
+  .skip-link{
+    position:absolute;
+    left:8px;
+    top:8px;
+    padding:8px 12px;
+    background:#000a;
+    color:#fff;
+    border-radius:8px;
+    z-index:9999;
+    transform:translateY(-120%);
+    transition:transform .18s ease;
+  }
+  .skip-link:focus{transform:none; outline:2px solid var(--accent-2)}
+
+  /* ---------- Header / Nav ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:1000;
+    backdrop-filter: blur(8px) saturate(120%);
+    background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.35));
+    border-bottom:1px solid rgba(255,255,255,0.35);
+  }
+  .nav{
+    max-width:1200px; margin:0 auto; display:flex; align-items:center; justify-content:space-between;
+    gap:16px; padding:14px 20px;
+  }
+  .brand{
+    display:flex; align-items:center; gap:12px;
+  }
+  .brand img{width:52px; height:auto; border-radius:8px; filter:drop-shadow(0 8px 18px rgba(0,0,0,0.08))}
+  .brand h1{font-size:1.05rem; margin:0; line-height:1; color:var(--accent-1); font-weight:700}
+  nav ul{display:flex; gap:18px; list-style:none; margin:0; padding:0; align-items:center}
+  nav a{color:var(--text); font-weight:600; font-size:.95rem; text-decoration:none; padding:8px 12px; border-radius:10px}
+  nav a:hover{color:var(--accent-2); background: linear-gradient(90deg, transparent, rgba(0,180,216,0.06))}
+
+  /* hamburger */
+  .hamburger{display:none; background:none; border:0; padding:8px; border-radius:8px}
+  .hamburger .bar{width:22px;height:2px;background:var(--accent-1);margin:4px 0;border-radius:3px;transition:all .25s}
+
+  /* ---------- Layout sections ---------- */
+  main{padding-top:88px}
+  .container{max-width:1200px;margin:0 auto;padding:40px 20px}
+
+  /* HERO */
+  .hero{
+    display:grid; grid-template-columns: 1fr 480px; gap:32px; align-items:center;
+    padding:64px 0;
+  }
+  .hero h2{font-size:2.4rem; margin:0 0 12px; background:linear-gradient(90deg,var(--accent-1),var(--accent-2)); -webkit-background-clip:text; color:transparent;}
+  .hero p{color:var(--muted); margin:0 0 22px; font-size:1.02rem}
+  .hero-cta{display:flex; gap:12px; align-items:center}
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    background: linear-gradient(90deg,var(--accent-1),var(--accent-2));
+    color:white; padding:12px 20px; border-radius:999px; font-weight:700;
+    box-shadow: 0 10px 30px rgba(0,119,182,0.12);
+    border:0; cursor:pointer; transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn--ghost{
+    background:transparent; color:var(--accent-1); border:1px solid rgba(0,119,182,0.12);
+    box-shadow:none; font-weight:600;
+  }
+  .btn:hover{transform:translateY(-4px)}
+  .hero-visual{
+    display:flex; align-items:center; justify-content:center;
+    background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.06));
+    border-radius:18px; padding:20px; backdrop-filter: blur(10px);
+    border:1px solid rgba(255,255,255,0.18);
+  }
+  .hero-visual img{max-width:100%; height:auto; display:block; transform:translateY(0); transition:transform 6s ease-in-out; animation: float 6s ease-in-out infinite;}
+  @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-10px)}100%{transform:translateY(0)}}
+
+  /* ---------- Services (glass cards) ---------- */
+  .grid{
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px;
+  }
+  .card{
+    background: rgba(255,255,255,0.09);
+    border-radius: var(--radius);
+    padding:22px;
+    border:1px solid rgba(255,255,255,0.12);
+    backdrop-filter: blur(10px);
+    transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+    box-shadow: 0 8px 30px rgba(2,6,23,0.06);
+  }
+  .card h3{margin:0 0 8px; color:var(--accent-1)}
+  .card p{margin:0 0 12px; color:var(--muted)}
+  .card:hover{
+    transform: translateY(-8px) scale(1.01);
+    box-shadow:0 18px 45px rgba(0,116,173,0.12);
+    background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.06));
+  }
+
+  /* ---------- Funnel: vertical glass steps ---------- */
+  .funnel-wrap{margin:48px auto; max-width:720px}
+  .funnel-step{
+    margin:18px 0;
+    padding:20px;
+    border-radius:14px;
+    border:1px solid rgba(255,255,255,0.14);
+    background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 30px rgba(2,6,23,0.06);
+    transition: transform .25s ease, box-shadow .25s ease;
+    position:relative;
+    overflow:hidden;
+  }
+  .funnel-step::before{
+    content:"";
+    position:absolute; inset:0;
+    background: linear-gradient(120deg, rgba(0,180,216,0.06), rgba(0,119,182,0.02));
+    mix-blend-mode:overlay; pointer-events:none;
+  }
+  .funnel-step h4{margin:0 0 6px; color:var(--accent-1)}
+  .funnel-step p{margin:0; color:var(--muted)}
+  .funnel-step:hover{transform:translateY(-6px); box-shadow:0 20px 50px rgba(0,119,182,0.12)}
+
+  /* arrow */
+  .funnel-step + .funnel-step{border-top:2px dashed rgba(255,255,255,0.04)}
+
+  /* ---------- Cases (small glass cards) ---------- */
+  .cases-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px;margin-top:20px}
+  .case{
+    padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.10);
+    background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+    backdrop-filter: blur(10px); color:var(--muted);
+  }
+  .case strong{display:block;color:var(--accent-2); font-size:1.12rem;margin-bottom:8px}
+
+  /* ---------- FAQ (accordion) ---------- */
+  .faq .item{margin-bottom:10px}
+  .faq .question{display:flex;justify-content:space-between;align-items:center;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.03);cursor:pointer}
+  .faq .question h5{margin:0;color:var(--accent-1);font-size:0.98rem}
+  .faq .answer{padding:12px 14px;color:var(--muted); display:none}
+
+  /* ---------- Form ---------- */
+  form.contact{
+    max-width:720px;margin:24px auto 0;padding:20px;border-radius:12px;border:1px solid rgba(255,255,255,0.08);
+    background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+    backdrop-filter: blur(12px);
+  }
+  .form-row{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .form-row input,.form-single input,.form-single textarea{
+    width:100%;padding:12px;border-radius:10px;border:1px solid rgba(0,0,0,0.06);background:rgba(255,255,255,0.9)
+  }
+  .form-single textarea{min-height:120px;resize:vertical}
+  .small{font-size:.85rem;color:var(--muted);margin-top:8px}
+
+  /* ---------- Footer ---------- */
+  footer{margin-top:40px;padding:40px 20px;text-align:center;color:rgba(0,0,0,0.6)}
+
+  /* Responsive */
+  @media (max-width:980px){
+    .hero{grid-template-columns:1fr 360px}
+    .grid{grid-template-columns:1fr}
+    .form-row{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    nav ul{display:none}
+    .hamburger{display:block}
+    .hero{grid-template-columns:1fr}
+    .hero-visual{order:-1;margin-bottom:18px}
+  }
+
+  /* small performance tweak for reduced-motion users */
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href=" #main ">Saltar al contenido</a>
+
+  <header role="banner" aria-label="Barra de navegación">
+    <div class="nav">
+      <div class="brand" aria-hidden="false">
+        <!-- reemplazar src por tu logo real -->
+        <img src="logo.png" alt="Logo La Pieza Digital" loading="lazy">
+        <h1>La Pieza Digital</h1>
+      </div>
+
+      <nav role="navigation" aria-label="Menú principal">
+        <button class="hamburger" id="ham" aria-label="Abrir menú">
+          <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+        </button>
+        <ul id="menu">
+          <li><a href=" #hero ">Inicio</a></li>
+          <li><a href=" #servicios ">Servicios</a></li>
+          <li><a href=" #funnel ">Cómo Trabajamos</a></li>
+          <li><a href=" #casos ">Casos</a></li>
+          <li><a href=" #faq ">FAQ</a></li>
+          <li><a href=" #contacto ">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <!-- HERO -->
+    <section class="hero" id="hero" aria-label="Hero">
+      <div>
+        <h2>Tu estudio legal, más visible, más rentable, más profesional</h2>
+        <p>Asesor comercial digital para abogados — estrategias en Meta Ads, contenido, web y automatizaciones diseñadas para convertir consultas en clientes.</p>
+        <div class="hero-cta">
+          <a class="btn" href=" #contacto " aria-label="Solicitar asesoría">Solicitá tu asesoría</a>
+          <a class="btn btn--ghost" href="https://wa.me/5491123873690" target="_blank" rel="noopener" aria-label="Whatsapp">Hablar por WhatsApp</a>
+        </div>
+        <p class="small">Ofrecemos enfoque comercial y cumplimiento ético para marketing jurídico.</p>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <img src="engranajes.png" alt="Ilustración engranajes — La Pieza Digital" loading="lazy">
+      </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios" aria-labelledby="servicios-title">
+      <h2 id="servicios-title">Soluciones digitales para abogados</h2>
+      <div class="grid">
+        <article class="card" aria-labelledby="s1">
+          <h3 id="s1">Publicidad en Redes Sociales</h3>
+          <p>Campañas en Meta Ads orientadas a generar consultas calificadas y casos con ROI medible.</p>
+          <a class="btn" href=" #contacto ">Más información</a>
+        </article>
+
+        <article class="card" aria-labelledby="s2">
+          <h3 id="s2">Community Management</h3>
+          <p>Contenido estratégico que posiciona tu estudio como autoridad y transforma seguidores en clientes.</p>
+          <a class="btn" href=" #contacto ">Más información</a>
+        </article>
+
+        <article class="card" aria-labelledby="s3">
+          <h3 id="s3">Página Web Profesional</h3>
+          <p>Sitios optimizados para conversión y SEO local, activos 24/7 para captar clientes.</p>
+          <a class="btn" href=" #contacto ">Más información</a>
+        </article>
+
+        <article class="card" aria-labelledby="s4">
+          <h3 id="s4">Asistente Virtual Inteligente</h3>
+          <p>Chatbot personalizado que atiende consultas frecuentes y agenda citas automáticamente.</p>
+          <a class="btn" href=" #contacto ">Más información</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- FUNNEL (EMBUDO) -->
+    <section id="funnel" aria-labelledby="funnel-title">
+      <h2 id="funnel-title">Cómo Trabajamos</h2>
+      <p style="color:var(--muted);text-align:center">Transformamos visibilidad en clientes reales con un proceso medible y repetible.</p>
+      <div class="funnel-wrap" role="list" aria-label="Embudo de captación">
+        <div class="funnel-step" role="listitem" aria-label="Atracción de audiencia">
+          <h4>1. Atracción de Audiencia</h4>
+          <p>Campañas segmentadas en Meta Ads que atraen a personas con intención real de contratar servicios legales.</p>
+        </div>
+
+        <div class="funnel-step" role="listitem" aria-label="Interacción y educación">
+          <h4>2. Interacción y Educación</h4>
+          <p>Contenidos que educan y generan confianza: videos, reels, posts y artículos orientados al cliente objetivo.</p>
+        </div>
+
+        <div class="funnel-step" role="listitem" aria-label="Captación de consultas">
+          <h4>3. Captación de Consultas</h4>
+          <p>Landing pages y chatbots que convierten el interés en una consulta registrada y medible.</p>
+        </div>
+
+        <div class="funnel-step" role="listitem" aria-label="Conversión">
+          <h4>4. Conversión</h4>
+          <p>Seguimiento estratégico para cerrar la reunión y acompañar el primer contacto hasta el cierre del servicio.</p>
+        </div>
+
+        <div class="funnel-step" role="listitem" aria-label="Fidelización">
+          <h4>5. Fidelización</h4>
+          <p>Automatizaciones y contenidos de postventa para fidelizar y generar recomendaciones.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CASOS -->
+    <section id="casos" aria-labelledby="casos-title">
+      <h2 id="casos-title">Casos de Éxito</h2>
+      <div class="cases-grid">
+        <div class="case">
+          <strong>+60% más consultas</strong>
+          <p>Ramírez & Asociados duplicó su flujo de clientes en 30 días con campañas optimizadas.</p>
+        </div>
+        <div class="case">
+          <strong>+45% visibilidad</strong>
+          <p>La Dra. Fernández mejoró su posicionamiento local y recibe consultas directas desde Google.</p>
+        </div>
+        <div class="case">
+          <strong>Atención 24/7</strong>
+          <p>Chatbot que convirtió consultas fuera de horario en 20% más clientes potenciales.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Preguntas Frecuentes</h2>
+      <div class="item">
+        <div class="question" tabindex="0"><h5>¿Cumplen con las normas del Colegio de Abogados?</h5><span aria-hidden="true">+</span></div>
+        <div class="answer">Sí. Nuestras campañas y contenidos están diseñados para respetar las pautas éticas y normativas del sector legal.</div>
+      </div>
+
+      <div class="item">
+        <div class="question" tabindex="0"><h5>¿Cuánto tarda en verse un resultado?</h5><span aria-hidden="true">+</span></div>
+        <div class="answer">Los resultados iniciales suelen verse entre 30 y 45 días según la inversión y la constancia.</div>
+      </div>
+
+      <div class="item">
+        <div class="question" tabindex="0"><h5>¿Qué necesito para empezar?</h5><span aria-hidden="true">+</span></div>
+        <div class="answer">Una breve reunión de diagnóstico y acceso mínimo a redes o sitio para evaluar la estrategia inicial.</div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" aria-labelledby="contacto-title">
+      <h2 id="contacto-title">Contactanos</h2>
+      <p style="color:var(--muted); text-align:center">Reservá una primera asesoría gratuita y empezamos a planificar tu captación.</p>
+
+      <form class="contact" action=" # " method="post" aria-label="Formulario de contacto">
+        <div class="form-row">
+          <input name="name" type="text" placeholder="Nombre completo" required aria-required="true" />
+          <input name="phone" type="tel" placeholder="WhatsApp" />
+        </div>
+
+        <div class="form-single" style="margin-top:10px;">
+          <input name="company" type="text" placeholder="Estudio jurídico / Empresa" />
+        </div>
+
+        <div class="form-single" style="margin-top:10px;">
+          <textarea name="message" placeholder="Contanos brevemente tu necesidad... " required aria-required="true"></textarea>
+        </div>
+
+        <div style="display:flex;gap:12px;align-items:center;margin-top:12px;">
+          <button class="btn" type="submit">Enviar mensaje</button>
+          <a class="btn btn--ghost" href=" https://wa.me/5491123873690 " target="_blank" rel="noopener">Contactar por WhatsApp</a>
+        </div>
+        <p class="small">Al enviar, aceptás nuestra <a href="# " style="color:var(--accent-2)">política de privacidad</a>. </p>
+      </form>
+    </section>
+  </main>
+
+  <footer role="contentinfo">
+    <div style="max-width:900px;margin:0 auto;padding:24px 16px;">
+      <p style="margin:0 0 12px;font-weight:700">La Pieza Digital</p>
+      <p style="margin:0;color:var(--muted)">Asesoría comercial y marketing estratégico para abogados — © 2025</p>
+      <p style="margin-top:10px;color:var(--muted)">Contacto: <a href="mailto:contacto@lapiezadigital.com">contacto@lapiezadigital.com</a></p>
+    </div>
+  </footer>
+
+  <!-- Scripts: cargados al final para rendimiento -->
+  <script>
+  // Minimal menu toggle
+  (function(){
+    const menu = document.getElementById('menu');
+    const ham = document.getElementById('ham');
+    if(ham){
+      ham.addEventListener('click', ()=> menu.classList.toggle('active'));
+    }
+    // Accordion FAQ
+    document.querySelectorAll('.faq .item .question ').forEach (q=>{
+      q.addEventListener('click', ()=>{
+        const a = q.nextElementSibling;
+        const open = a.style.display === 'block';
+        document.querySelectorAll('.faq .item .answer').forEach(x=>x.style.display='none');
+        a.style.display = open ? 'none' : 'block';
+      });
+      // keyboard support
+      q.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' ') q.click(); });
+    });
+
+    // Light lazy-load polyfill fallback: ensure images have loading=lazy in markup
+    // ScrollReveal dynamic import (loaded async for performance)
+    (function loadSR(){
+      const srScript = document.createElement('script');
+      srScript.src = "https://unpkg.com/scrollreveal";
+      srScript.defer = true;
+      srScript.onload = function(){
+        if(window.ScrollReveal){
+          ScrollReveal().reveal('.card, .funnel-step, .case, .hero h2, .hero p, form', {
+            distance: '24px',
+            duration: 900,
+            easing: 'cubic-bezier(.2,.9,.2,1)',
+            origin: 'bottom',
+            interval: 90,
+            mobile: true
+          });
+        }
+      };
+      document.body.appendChild(srScript);
+    })();
+
+    // Simple client-side form handler stub (prevent page reload for demo)
+    document.querySelectorAll('form.contact').forEach (f=>{
+      f.addEventListener('submit', e=>{
+        e.preventDefault();
+        // Here you would implement AJAX submit to your endpoint (Formspree, Netlify, backend)
+        alert('Gracias — recibimos tu mensaje. Te contactamos a la brevedad.');
+        f.reset();
+      });
+    });
+
+  })();
+  </script>
+</body>
+</html>
